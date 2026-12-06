@@ -128,6 +128,24 @@ for the intended look.
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Lint with Oxlint |
 
+## Install as an app
+
+Kagat is a Progressive Web App (PWA), so people can install it straight from the browser, with no app store:
+
+- **Android (Chrome)** and **desktop (Chrome, Edge)**: tap the download button at the top of the Home screen, or **Install app** in the browser menu.
+- **iPhone and iPad (Safari)**: tap the download button for steps, or **Share → Add to Home Screen**.
+
+Once installed it opens full screen with its own icon. The app shell, spots and photos work offline, and forecasts,
+routes and map tiles you've already viewed stay available without signal.
+
+Installing only works when the site is served over **HTTPS** (or `localhost`). To try the installable build locally:
+
+```bash
+npm run build && npm run preview
+```
+
+App icons are generated from `public/favicon.svg` with `npm run icons`.
+
 ## Connecting the catch feed (optional)
 
 Everything except the shared catch feed works without any setup. To turn the feed on:

@@ -26,7 +26,7 @@ export function RouteMap({ from, to, route }: { from: { lat: number; lng: number
   const end = line.length ? line[line.length - 1] : null
   const pts: [number, number][] = [[from.lat, from.lng], [to.lat, to.lng], ...(end ? [end] : [])]
   return (
-    <div className="kagat-map relative z-0 h-48 overflow-hidden rounded-xl border" role="img" aria-label={route ? `Route map, ${route.km} km by road` : "Route map"}>
+    <div className="kagat-map relative z-0 h-[48dvh] max-h-[460px] min-h-72 overflow-hidden rounded-2xl border" role="img" aria-label={route ? `Route map, ${route.km} km by road` : "Route map"}>
       <MapContainer
         center={[to.lat, to.lng]}
         zoom={10}
