@@ -4,6 +4,7 @@ import { Bell, Building2, ChevronRight, Globe2, LocateFixed, MapPin, Navigation,
 import { BiteScore } from "@/components/app/BiteScore"
 import { Logo } from "@/components/app/Logo"
 import { SeaMap } from "@/components/app/SeaMap"
+import { InstallButton } from "@/components/app/InstallButton"
 import { ThemeToggle } from "@/components/app/ThemeToggle"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -97,6 +98,7 @@ export default function Home() {
       <div className="flex items-center justify-between">
         <Logo />
         <div className="flex items-center gap-2">
+          <InstallButton />
           <ThemeToggle />
           <Button variant="outline" size="icon" aria-label="Notifications, 3 new" className="relative" asChild>
             <Link to="/notifications">
