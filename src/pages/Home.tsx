@@ -26,6 +26,17 @@ const filterLabel: Record<(typeof filters)[number], string> = {
   Saltwater: "Sea",
   Freshwater: "Lake",
 }
+const locCopy = {
+  none: { title: "Find spots near you", body: "We use your location only to sort spots by distance." },
+  blocked: {
+    title: "Location is blocked for Kagat",
+    body: "Tap the icon left of the web address → Permissions → Location → Allow, then tap Try again.",
+  },
+  off: { title: "Your phone's Location is off", body: "Swipe down from the top of the screen, turn on Location, then tap Try again." },
+  slow: { title: "Couldn't get a GPS fix", body: "Move near a window or outside and tap Try again. Showing Batangas for now." },
+  unsupported: { title: "Location isn't available", body: "This browser can't share your location. Showing Batangas for now." },
+} as const
+
 type Area = "All" | "Near" | "Town" | Region
 const areas: { v: Area; label: string }[] = [
   { v: "Near", label: "Near me" },
@@ -51,7 +62,7 @@ function matches(s: Spot, filter: string, term: string) {
 export default function Home() {
   const navigate = useNavigate()
   const [filter, setFilter] = useState<(typeof filters)[number]>("All")
-  const { coords, live, status, label, fix, locate } = useLocation()
+  const { coords, live, status, problem, label, fix, locate } = useLocation()
   // ?town=Lemery opens the map on that town (shareable link).
   const [params, setParams] = useSearchParams()
   const linked = towns.find((t) => t.name.toLowerCase() === params.get("town")?.toLowerCase()) ?? null
@@ -221,42 +232,30 @@ export default function Home() {
             <LocateFixed className={cn("size-5", status === "locating" && "animate-pulse")} aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1 text-sm">
-            {status === "denied" ? (
-              <>
-                <div className="font-bold">Location is off</div>
-                <div className="text-muted-foreground">Turn it on in your browser settings to see spots near you. Showing Batangas for now.</div>
-              </>
-            ) : status === "unavailable" ? (
-              <>
-                <div className="font-bold">Couldn't find you</div>
-                <div className="text-muted-foreground">Showing spots near Batangas instead.</div>
-              </>
-            ) : (
-              <>
-                <div className="font-bold">Find spots near you</div>
-                <div className="text-muted-foreground">We use your location only to sort spots by distance.</div>
-              </>
-            )}
+            <div className="font-bold">{locCopy[problem ?? "none"].title}</div>
+            <div className="text-muted-foreground">{locCopy[problem ?? "none"].body}</div>
           </div>
-          {status !== "denied" && (
+          {problem !== "unsupported" && (
             <Button size="sm" onClick={locate} disabled={status === "locating"}>
-              {status === "locating" ? "Finding…" : status === "unavailable" ? "Try again" : "Use my location"}
+              {status === "locating" ? "Finding…" : problem ? "Try again" : "Use my location"}
             </Button>
           )}
         </Card>
       )}
 
-      <SeaMap
-        spots={mapSpots}
-        frame={visible}
-        me={coords}
-        fix={fix}
-        near={area === "Near" || area === "Town"}
-        focus={area === "Town" ? town : null}
-        locating={status === "locating"}
-        onLocate={locate}
-        onHotZones={() => navigate("/pro")}
-      />
+      <div className="-mx-5">
+        <SeaMap
+          spots={mapSpots}
+          frame={visible}
+          me={coords}
+          fix={fix}
+          near={area === "Near" || area === "Town"}
+          focus={area === "Town" ? town : null}
+          locating={status === "locating"}
+          onLocate={locate}
+          onHotZones={() => navigate("/pro")}
+        />
+      </div>
 
       <section aria-labelledby="best" className="space-y-3">
         <div className="flex items-end justify-between gap-2">

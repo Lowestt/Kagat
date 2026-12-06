@@ -4,12 +4,15 @@ import { HOME, kmBetween, spots } from "@/data/spots"
 import { towns } from "@/data/towns"
 
 export type LocStatus = "idle" | "locating" | "granted" | "denied" | "unavailable"
+/** Why the last attempt failed: the site is blocked, the phone's Location is off, or no fix in time. */
+export type LocProblem = "blocked" | "off" | "slow" | "unsupported" | null
 type Coords = { lat: number; lng: number; accuracy?: number }
 type Ctx = {
   coords: Coords
   /** True when coords come from the device, false when using the Batangas fallback. */
   live: boolean
   status: LocStatus
+  problem: LocProblem
   /** Human label for where the user is: the nearest town, or the province of the closest spot. */
   label: string
   /** Increases on every new device fix, so the map can follow the user. */
@@ -22,7 +25,10 @@ const KEY = "kagat-loc"
 
 /** Stop refining once the fix is this good (metres), or after REFINE_MS. */
 const GOOD_ENOUGH_M = 20
+/** Keep refining for this long after the first fix. */
 const REFINE_MS = 15000
+/** Give up if nothing at all arrives in this time (GPS indoors can be slow). */
+const GIVE_UP_MS = 30000
 
 function labelFor(c: Coords) {
   let town = towns[0]
@@ -62,39 +68,59 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     watch.current = null
   }, [])
 
-  // Ask for a fresh GPS fix and keep refining it for a few seconds: the first reading is
-  // often a rough Wi-Fi/cell estimate, and GPS tightens it to a few metres.
+  const [problem, setProblem] = useState<LocProblem>(null)
+
+  // Get a quick fix first (network/Wi-Fi, usually under a second), then keep refining with GPS:
+  // indoors a GPS-only request can take 30 s or more, or never arrive.
   const locate = useCallback(() => {
     if (!("geolocation" in navigator)) {
       setStatus("unavailable")
+      setProblem("unsupported")
       return
     }
     stopWatching()
     setStatus("locating")
+    setProblem(null)
     let best = Infinity
-    // Status stays "locating" while refining, so the UI can show it and the map keeps following.
+    let lastError: GeolocationPositionError | null = null
     const finish = () => {
       stopWatching()
-      setStatus((st) => (st === "locating" ? (best === Infinity ? "unavailable" : "granted") : st))
+      if (best < Infinity) {
+        setStatus((st) => (st === "locating" ? "granted" : st))
+        return
+      }
+      const denied = lastError?.code === 1
+      setStatus(denied ? "denied" : "unavailable")
+      setProblem(denied ? "blocked" : lastError?.code === 2 ? "off" : "slow")
     }
-    const id = navigator.geolocation.watchPosition(
-      (pos) => {
-        const { latitude, longitude, accuracy } = pos.coords
-        if (accuracy > best) return
-        best = accuracy
-        const c = { lat: latitude, lng: longitude, accuracy: Math.round(accuracy) }
-        sessionStorage.setItem(KEY, JSON.stringify(c))
-        setCoords(c)
-        setFix((n) => n + 1)
-        if (accuracy <= GOOD_ENOUGH_M) finish()
-      },
-      (err) => {
-        if (err.code === err.PERMISSION_DENIED) setStatus("denied")
-        finish()
-      },
-      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 },
-    )
-    watch.current = { id, timer: window.setTimeout(finish, REFINE_MS) }
+    const onFix = (pos: GeolocationPosition) => {
+      const { latitude, longitude, accuracy } = pos.coords
+      if (accuracy >= best) return
+      const first = best === Infinity
+      best = accuracy
+      const c = { lat: latitude, lng: longitude, accuracy: Math.round(accuracy) }
+      sessionStorage.setItem(KEY, JSON.stringify(c))
+      setCoords(c)
+      setFix((n) => n + 1)
+      if (accuracy <= GOOD_ENOUGH_M) return finish()
+      // Once we have something, refine for a limited time.
+      if (first && watch.current) {
+        clearTimeout(watch.current.timer)
+        watch.current.timer = window.setTimeout(finish, REFINE_MS)
+      }
+    }
+    let unavailable = 0
+    const onError = (err: GeolocationPositionError) => {
+      lastError = err
+      // Permission problems won't fix themselves. When both the quick and the GPS request say
+      // "unavailable", the phone's Location is switched off. Otherwise keep waiting for GPS.
+      if (err.code === err.PERMISSION_DENIED) finish()
+      else if (err.code === err.POSITION_UNAVAILABLE && ++unavailable >= 2 && best === Infinity) finish()
+    }
+    // No `timeout` on the watch: a TIMEOUT error would end it. Our own timers decide.
+    const id = navigator.geolocation.watchPosition(onFix, onError, { enableHighAccuracy: true, maximumAge: 0 })
+    watch.current = { id, timer: window.setTimeout(finish, GIVE_UP_MS) }
+    navigator.geolocation.getCurrentPosition(onFix, onError, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 })
   }, [stopWatching])
 
   useEffect(() => stopWatching, [stopWatching])
@@ -105,15 +131,26 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       ?.query({ name: "geolocation" as PermissionName })
       .then((p) => {
         if (p.state === "granted") locate()
-        if (p.state === "denied") setStatus("denied")
+        if (p.state === "denied") {
+          setStatus("denied")
+          setProblem("blocked")
+        }
+        // If they unblock it in site settings and come back, find them right away.
+        p.onchange = () => {
+          if (p.state === "granted") locate()
+          if (p.state === "denied") {
+            setStatus("denied")
+            setProblem("blocked")
+          }
+        }
       })
       .catch(() => {})
   }, [locate])
 
   const value = useMemo<Ctx>(() => {
     const c = coords ?? { lat: HOME.lat, lng: HOME.lng }
-    return { coords: c, live: !!coords, status, label: coords ? labelFor(c) : HOME.label, fix, locate }
-  }, [coords, status, fix, locate])
+    return { coords: c, live: !!coords, status, problem, label: coords ? labelFor(c) : HOME.label, fix, locate }
+  }, [coords, status, problem, fix, locate])
 
   return <LocationContext.Provider value={value}>{children}</LocationContext.Provider>
 }

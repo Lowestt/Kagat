@@ -146,7 +146,7 @@ export default function Spot() {
               </Button>
             )}
             {!live && locStatus === "denied" && (
-              <p className="text-xs text-muted-foreground">Location is off, so this route starts from {label}. Turn it on in your browser settings for a route from you.</p>
+              <p className="text-xs text-muted-foreground">Location is blocked, so this route starts from {label}. For a route from you, tap the icon left of the web address → Permissions → Location → Allow.</p>
             )}
 
             <RouteMap from={coords} to={spot} route={rt} />
