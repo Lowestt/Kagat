@@ -51,7 +51,7 @@ function matches(s: Spot, filter: string, term: string) {
 export default function Home() {
   const navigate = useNavigate()
   const [filter, setFilter] = useState<(typeof filters)[number]>("All")
-  const { coords, live, status, label, locate } = useLocation()
+  const { coords, live, status, label, fix, locate } = useLocation()
   // ?town=Lemery opens the map on that town (shareable link).
   const [params, setParams] = useSearchParams()
   const linked = towns.find((t) => t.name.toLowerCase() === params.get("town")?.toLowerCase()) ?? null
@@ -112,6 +112,11 @@ export default function Home() {
       <div>
         <p className="flex items-center gap-1 text-sm text-muted-foreground">
           <MapPin className="size-4" aria-hidden="true" /> {live ? "You're in" : "Showing"} · {label}
+          {live && coords.accuracy != null && (
+            <span className="tabular" title="Location accuracy">
+              {" "}· {status === "locating" ? "refining…" : `±${coords.accuracy < 1000 ? `${coords.accuracy} m` : `${(coords.accuracy / 1000).toFixed(1)} km`}`}
+            </span>
+          )}
           {!live && <span className="sr-only"> (default location)</span>}
         </p>
         <h1 className="text-[1.75rem] leading-tight font-extrabold">Where's the bite?</h1>
@@ -245,6 +250,7 @@ export default function Home() {
         spots={mapSpots}
         frame={visible}
         me={coords}
+        fix={fix}
         near={area === "Near" || area === "Town"}
         focus={area === "Town" ? town : null}
         locating={status === "locating"}

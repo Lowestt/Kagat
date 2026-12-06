@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { DomEvent, divIcon, latLngBounds } from "leaflet"
 import "leaflet/dist/leaflet.css"
-import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from "react-leaflet"
+import { Circle, MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from "react-leaflet"
 import { Expand, Flame, LocateFixed, Lock, Minus, Navigation, Plus } from "lucide-react"
 import { kmBetween } from "@/data/spots"
 import type { Spot } from "@/data/spots"
@@ -69,16 +69,25 @@ function ZoomWatcher({ onZoom }: { onZoom: (z: number) => void }) {
   return null
 }
 
-function LocateButton({ me, onLocate, locating }: { me: LatLng; onLocate: () => void; locating: boolean }) {
+function LocateButton({ me, fix, onLocate, locating }: { me: LatLng; fix: number; onLocate: () => void; locating: boolean }) {
   const map = useMap()
+  // After a tap, follow each new fix while the location is being refined.
+  const following = useRef(false)
+  useEffect(() => {
+    if (!following.current) return
+    const zoom = me.accuracy == null ? 13 : me.accuracy <= 60 ? 16 : me.accuracy <= 500 ? 14 : 12
+    map.flyTo([me.lat, me.lng], zoom, { duration: 0.8 })
+    if (!locating) following.current = false
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fix, locating])
   return (
     <button
       type="button"
       aria-label="Center on my location"
       aria-busy={locating}
       onClick={() => {
+        following.current = true
         onLocate()
-        map.flyTo([me.lat, me.lng], 11, { duration: 0.8 })
       }}
       className="absolute top-3 right-3 z-[1000] grid size-11 cursor-pointer place-items-center rounded-full bg-card text-primary shadow-md"
     >
@@ -123,12 +132,13 @@ function ZoomControls({ zoom }: { zoom: number }) {
   )
 }
 
-type LatLng = { lat: number; lng: number }
+type LatLng = { lat: number; lng: number; accuracy?: number }
 
 export function SeaMap({
   spots,
   frame,
   me,
+  fix = 0,
   near = false,
   locating = false,
   onLocate,
@@ -139,6 +149,8 @@ export function SeaMap({
   /** The spots to frame the map around; defaults to all of `spots`. */
   frame?: Spot[]
   me: LatLng
+  /** Changes on every new device fix (see useLocation). */
+  fix?: number
   near?: boolean
   locating?: boolean
   onLocate: () => void
@@ -166,6 +178,14 @@ export function SeaMap({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         />
+        {me.accuracy != null && me.accuracy > 15 && (
+          <Circle
+            center={[me.lat, me.lng]}
+            radius={me.accuracy}
+            interactive={false}
+            pathOptions={{ color: "#0a6c87", weight: 1, fillColor: "#0a6c87", fillOpacity: 0.12 }}
+          />
+        )}
         <Marker position={[me.lat, me.lng]} icon={homeIcon} interactive={false} keyboard={false} zIndexOffset={1000} />
         {markers.map((s) => (
           <Marker key={s.id} position={[s.lat, s.lng]} icon={icon(s.score, compact)} title={`${s.name}, bite score ${s.score}`}>
@@ -207,7 +227,7 @@ export function SeaMap({
         )}
         <FitToSpots spots={frame ?? spots} near={near} me={me} focus={focus} />
         <ZoomWatcher onZoom={setZoom} />
-        <LocateButton me={me} onLocate={onLocate} locating={locating} />
+        <LocateButton me={me} fix={fix} onLocate={onLocate} locating={locating} />
         <ZoomControls zoom={zoom} />
       </MapContainer>
 
