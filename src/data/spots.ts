@@ -36,6 +36,28 @@ const rows: Row[] = [
   ["mangrove-creek", "Mangrove creek mouth", "Batangas", "Luzon", 13.868, 120.643, "S", "S", "Mangrove channel, sand flats", "Apahap, Mangagat", 71, photos.mangrove],
   ["balibago-reef", "Balibago reef drop", "Batangas", "Luzon", 13.940, 120.612, "S", "B", "Reef drop-off, 20–40 m", "Lapu-lapu, Maya-maya", 64, photos.reefBoat],
   ["taal-shore", "Taal Lake east shore", "Batangas", "Luzon", 13.990, 121.060, "F", "S", "Volcanic lake shoreline", "Tawilis, Tilapia", 42, photos.lake],
+  // More Taal Lake shore spots (added on request). Pins placed on the outer lakeshore from the OpenStreetMap
+  // map, Dec 2026, by town. Volcano Island is left out (permanent danger zone). Fish are the lake's well-known
+  // species (Tawilis, Maliputo, Tilapia, Bangus from fish pens), not per-spot catch records.
+  // Note: the whole lake is the Taal Volcano Protected Landscape; tawilis has a closed season (check BFAR).
+  ["talisay-shore", "Talisay lakeshore (boat landing)", "Batangas", "Luzon", 14.0891, 121.0210, "F", "SB", "North shore, volcanic sand, bangka landing", "Tilapia, Tawilis, Maliputo", 58, photos.lake],
+  ["buco-talisay", "Buco shore, Talisay", "Batangas", "Luzon", 14.0845, 120.9869, "F", "S", "North shore cove", "Tilapia, Tawilis, Bangus", 54, photos.lake],
+  ["laurel-shore", "Laurel lakeshore", "Batangas", "Luzon", 14.0500, 120.9467, "F", "SB", "West shore, steep drop close in", "Maliputo, Tilapia, Tawilis", 63, photos.lake],
+  ["buso-buso", "Buso-buso, Laurel", "Batangas", "Luzon", 14.0201, 120.9555, "F", "SB", "Rocky point, deep water", "Maliputo, Tilapia, Bangus", 66, photos.lake],
+  ["banyaga", "Banyaga shore, Agoncillo", "Batangas", "Luzon", 14.0094, 120.9544, "F", "SB", "West shore, fish pens offshore", "Tilapia, Bangus, Maliputo", 61, photos.lake],
+  ["bilibinwang", "Bilibinwang shore, Agoncillo", "Batangas", "Luzon", 13.9903, 120.9533, "F", "SB", "West shore facing Volcano Island", "Tilapia, Tawilis, Maliputo", 60, photos.lake],
+  ["subic-agoncillo", "Subic Ilaya shore, Agoncillo", "Batangas", "Luzon", 13.9506, 120.9424, "F", "S", "Southwest shore, fish pens", "Tilapia, Bangus, Tawilis", 55, photos.lake],
+  ["san-nicolas-shore", "San Nicolas lakeshore", "Batangas", "Luzon", 13.9325, 120.9523, "F", "SB", "Town shore near the Pansipit outflow", "Maliputo, Tilapia, Tawilis", 64, photos.lake],
+  ["saimsim", "Saimsim shore, San Nicolas", "Batangas", "Luzon", 13.9110, 120.9815, "F", "S", "South lobe, east-facing shore", "Tilapia, Tawilis", 52, photos.lake],
+  ["calumala", "Calumala shore, San Nicolas", "Batangas", "Luzon", 13.8895, 120.9825, "F", "S", "South lobe shore, shallow flats", "Tilapia, Dalag, Tawilis", 50, photos.lake],
+  ["taal-lake-south-tip", "South tip shore (Santa Teresita–Alitagtag)", "Batangas", "Luzon", 13.8805, 120.9920, "F", "S", "Shallow southern tip", "Tilapia, Dalag", 47, photos.lake],
+  ["cuenca-san-felipe", "San Felipe shore, Cuenca", "Batangas", "Luzon", 13.8930, 121.0203, "F", "S", "South shore, sandy flats", "Tilapia, Tawilis, Bangus", 53, photos.lake],
+  ["cuenca-maculot", "Cuenca shore below Mt. Maculot", "Batangas", "Luzon", 13.9378, 121.0379, "F", "SB", "Rocky shore under Mt. Maculot", "Maliputo, Tilapia, Tawilis", 65, photos.lake],
+  ["halang-lipa", "Halang shore, Lipa", "Batangas", "Luzon", 13.9506, 121.0764, "F", "S", "East shore cove", "Tilapia, Tawilis", 56, photos.lake],
+  ["kinalaglagan", "Kinalaglagan shore, Mataasnakahoy", "Batangas", "Luzon", 13.9966, 121.0841, "F", "SB", "East shore, fish pens offshore", "Tilapia, Bangus, Maliputo", 59, photos.lake],
+  ["balete-shore", "Balete lakeshore", "Batangas", "Luzon", 14.0169, 121.0906, "F", "SB", "Northeast shore, town front", "Tilapia, Tawilis, Maliputo", 62, photos.lake],
+  ["lipa-point", "San Sebastian–Lipa Point, Balete", "Batangas", "Luzon", 14.0254, 121.0632, "F", "SB", "Headland, deep water off the point", "Maliputo, Tilapia, Bangus", 68, photos.lake],
+  ["wawa-tanauan", "Wawa shore, Tanauan", "Batangas", "Luzon", 14.0638, 121.0687, "F", "S", "Northeast cove", "Tilapia, Tawilis", 51, photos.lake],
   ["anilao", "Anilao rocks", "Batangas", "Luzon", 13.760, 120.925, "S", "SB", "Rocky coves, steep drop", "Talakitok, Maya-maya, Bisugo", 74],
   ["nasugbu", "Nasugbu bay", "Batangas", "Luzon", 14.070, 120.630, "S", "S", "Sandy bay, river mouth", "Apahap, Bisugo", 58],
   // Lemery · Taal · Pansipit River (coordinates from OpenStreetMap)
@@ -44,6 +66,20 @@ const rows: Row[] = [
   ["pansipit-town", "Pansipit River, Lemery–Taal bridge", "Batangas", "Luzon", 13.8850, 120.9172, "F", "S", "River, Taal Lake outflow, current", "Maliputo, Tilapia, Tawilis", 63, photos.lake],
   ["pansipit-upper", "Pansipit River, upper reach", "Batangas", "Luzon", 13.9160, 120.9229, "F", "SB", "River bends, fish corrals", "Tilapia, Tawilis, Maliputo", 52, photos.lake],
   ["anak-dagat", "Anak-Dagat shore, Lemery", "Batangas", "Luzon", 13.8823, 120.9083, "S", "S", "Sandy bay front, river plume", "Bisugo, Talakitok, Apahap", 58],
+  // Added on request. Pins placed on the shoreline from the OpenStreetMap map (village centroids:
+  // Nonong Casto 13.8967, 120.8910 · Salong, Calaca 13.9206, 120.8165 · Santa Rita Aplaya 13.7697, 121.0294).
+  // Fish are typical Balayan / Batangas Bay shore species (same as nearby rows), not from a source.
+  ["nonong-casto", "Nonong Casto shore, Lemery", "Batangas", "Luzon", 13.8941, 120.8928, "S", "S", "Sandy bay front, Balayan Bay", "Bisugo, Talakitok, Apahap", 61],
+  ["calaca-port", "Calaca port shore (Salong)", "Batangas", "Luzon", 13.9165, 120.8228, "S", "SB", "Shore beside the Salong jetty, deep water off the pier", "Talakitok, Bisugo, Mangagat", 66],
+  // More Lemery & Taal shore spots (added on request). Pins placed on the shoreline / creek mouths from the
+  // OpenStreetMap map, Dec 2026. Fish are typical Balayan Bay shore species (as in nearby rows), not from a source.
+  ["sinisian-shore", "Sinisian shore, Lemery", "Batangas", "Luzon", 13.9088, 120.8546, "S", "S", "Sandy-pebble shore, Balayan Bay", "Bisugo, Talakitok, Apahap", 57],
+  ["mataas-na-bayan-creek", "Mataas na Bayan creek mouth, Lemery", "Batangas", "Luzon", 13.9045, 120.8689, "S", "S", "Creek mouth, brackish edge", "Apahap, Mangagat, Bisugo", 64],
+  ["balanga-beach", "Balanga beach, Lemery", "Batangas", "Luzon", 13.9026, 120.8773, "S", "S", "Sandy bay front", "Bisugo, Talakitok", 56],
+  ["matingain-creek", "Matingain Creek mouth, Lemery", "Batangas", "Luzon", 13.8998, 120.8840, "S", "S", "Creek mouth meets bay", "Apahap, Mangagat, Talakitok", 67],
+  ["butong-beach", "Butong beach, Taal", "Batangas", "Luzon", 13.8640, 120.9140, "S", "SB", "Sandy beach, Butong Creek nearby", "Bisugo, Talakitok, Apahap", 62],
+  ["san-luis-river-mouth", "San Luis River mouth (Taal–San Luis)", "Batangas", "Luzon", 13.8562, 120.9146, "S", "S", "River mouth, brackish plume", "Maliputo (talakitok), Apahap, Mangagat", 69],
+  ["santa-rita-aplaya","Santa Rita Aplaya shore, Batangas City", "Batangas", "Luzon", 13.7691, 121.0300, "S", "S", "Pebble-sand shore, Batangas Bay", "Talakitok, Bisugo, Apahap", 59],
   ["lemery-bay", "Balayan Bay off Lemery", "Batangas", "Luzon", 13.8700, 120.8900, "S", "B", "Open bay, 10–40 m", "Talakitok, Tulingan, Bisugo", 66],
   ["verde-island", "Verde Island Passage", "Batangas", "Luzon", 13.555, 121.070, "S", "B", "Strong-current channel", "Tanigue, Talakitok, Tulingan", 81],
   ["laguna-de-bay", "Laguna de Bay", "Laguna", "Luzon", 14.380, 121.250, "F", "SB", "Shallow lake, fish pens", "Kanduli, Dalag, Tilapia", 55],
