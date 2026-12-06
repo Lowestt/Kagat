@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-hot: var(--hot);
+    --color-hot-foreground: var(--hot-foreground);
+    --color-hot-soft: var(--hot-soft);
+    --color-good: var(--good);
+    --color-fair: var(--fair);
+    --color-low: var(--low);
+    --color-low-foreground: var(--low-foreground);
+    --color-pro: var(--pro);
+    --color-pro-foreground: var(--pro-foreground);
+    --color-warn: var(--warn);
+    --color-warn-border: var(--warn-border);
+    --color-warn-foreground: var(--warn-foreground);
+    --color-deep: var(--deep);
+    --color-deep-foreground: var(--deep-foreground);
+    --color-success: var(--success);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Kagat brand — "Lagoon" teal, "Dawn" coral, deep-sea navy */
+    --background: #f3f7f9;
+    --foreground: #0b2330;
+    --card: #ffffff;
+    --card-foreground: #0b2330;
+    --popover: #ffffff;
+    --popover-foreground: #0b2330;
+    --primary: #0a6c87;
+    --primary-foreground: #ffffff;
+    --secondary: #e2f0f4;
+    --secondary-foreground: #0b4a5c;
+    --muted: #edf2f5;
+    --muted-foreground: #52646f;
+    --accent: #e2f0f4;
+    --accent-foreground: #0b4a5c;
+    --destructive: #c2362b;
+    --border: #dce6eb;
+    --input: #cbd9e0;
+    --ring: #0a6c87;
+    --hot: #c8460f;
+    --hot-foreground: #ffffff;
+    --hot-soft: #fdeee6;
+    --good: #0a6c87;
+    --fair: #5f7d8a;
+    --low: #c9d5db;
+    --low-foreground: #2b414c;
+    --pro: #f5b301;
+    --pro-foreground: #2a1d00;
+    --warn: #fff6e0;
+    --warn-border: #f1d189;
+    --warn-foreground: #5c3a00;
+    --deep: #0b2330;
+    --deep-foreground: #e8f3f7;
+    --success: #13795b;
+    --chart-1: #0a6c87;
+    --chart-2: #c8460f;
+    --chart-3: #f5b301;
+    --chart-4: #5f7d8a;
+    --chart-5: #13795b;
+    --radius: 0.875rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #0b2330;
+    --sidebar-primary: #0a6c87;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e2f0f4;
+    --sidebar-accent-foreground: #0b4a5c;
+    --sidebar-border: #dce6eb;
+    --sidebar-ring: #0a6c87;
+}
+
+.dark {
+    --background: #07161e;
+    --foreground: #e6f0f4;
+    --card: #0d2230;
+    --card-foreground: #e6f0f4;
+    --popover: #0d2230;
+    --popover-foreground: #e6f0f4;
+    --primary: #3fb6d3;
+    --primary-foreground: #042029;
+    --secondary: #13303f;
+    --secondary-foreground: #cfe8f0;
+    --muted: #122a37;
+    --muted-foreground: #93aab5;
+    --accent: #13303f;
+    --accent-foreground: #cfe8f0;
+    --destructive: #f2735f;
+    --border: #1d3a49;
+    --input: #24465a;
+    --ring: #3fb6d3;
+    --hot: #ff8a57;
+    --hot-foreground: #2a0d00;
+    --hot-soft: #3a1c10;
+    --good: #3fb6d3;
+    --fair: #7d9aa7;
+    --low: #2a4452;
+    --low-foreground: #d4e2e8;
+    --pro: #f5b301;
+    --pro-foreground: #2a1d00;
+    --warn: #2d2410;
+    --warn-border: #6b5520;
+    --warn-foreground: #f6dc9c;
+    --deep: #031017;
+    --deep-foreground: #e8f3f7;
+    --success: #4cc79a;
+    --chart-1: #3fb6d3;
+    --chart-2: #ff8a57;
+    --chart-3: #f5b301;
+    --chart-4: #7d9aa7;
+    --chart-5: #4cc79a;
+    --sidebar: #0d2230;
+    --sidebar-foreground: #e6f0f4;
+    --sidebar-primary: #3fb6d3;
+    --sidebar-primary-foreground: #042029;
+    --sidebar-accent: #13303f;
+    --sidebar-accent-foreground: #cfe8f0;
+    --sidebar-border: #1d3a49;
+    --sidebar-ring: #3fb6d3;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+@layer base {
+  body { @apply antialiased; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3 { @apply font-heading tracking-tight; text-wrap: balance; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ── Map (Leaflet) ── */
+.kagat-map .leaflet-container { font-family: var(--font-sans); background: transparent; }
+.dark .kagat-map .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.7); }
+.kagat-pin {
+  display: grid; place-items: center; border-radius: 9999px;
+  border: 2.5px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  font: 800 12px/1 var(--font-sans); font-variant-numeric: tabular-nums;
+  transition: transform 150ms ease;
+}
+.kagat-pin:hover { transform: scale(1.12); }
+.kagat-pin-hot { font-size: 14px; box-shadow: 0 0 0 5px color-mix(in oklab, var(--hot) 30%, transparent), 0 2px 8px rgb(0 0 0 / 0.35); }
+.kagat-home {
+  display: block; width: 18px; height: 18px; border-radius: 9999px;
+  background: var(--primary); border: 3px solid #fff;
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+.kagat-map .leaflet-popup-content-wrapper { background: var(--card); color: var(--foreground); border-radius: 16px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
+.kagat-map .leaflet-popup-tip { background: var(--card); }
+.kagat-map .leaflet-popup-content { margin: 12px 14px; }
+.kagat-map .leaflet-container a.leaflet-popup-close-button { color: var(--muted-foreground); width: 28px; height: 28px; font-size: 20px; }
+.kagat-map .leaflet-control-attribution { font-size: 9px; background: color-mix(in oklab, var(--card) 80%, transparent); color: var(--muted-foreground); }
+.kagat-map .leaflet-control-attribution a { color: var(--primary); }
+.kagat-dot { display: block; border-radius: 9999px; border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); cursor: pointer; }
+
+.kagat-map path.kagat-route { stroke: var(--primary); }
+.kagat-map path.kagat-route-casing { stroke: var(--card); stroke-opacity: 0.9; }
+.kagat-map path.kagat-route-gap { stroke: var(--hot); }
+.kagat-town { position: absolute; transform: translate(-50%, -260%); white-space: nowrap; padding: 2px 8px; border-radius: 999px; font: 700 11px/1.4 var(--font-sans); color: var(--deep-foreground); background: var(--deep); box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); pointer-events: none; }
+.dark .kagat-town { background: var(--primary); color: var(--primary-foreground); }
