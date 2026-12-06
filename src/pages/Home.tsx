@@ -13,7 +13,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { kmBetween, nearbySpots, regions, spotsFrom } from "@/data/spots"
 import { TOWN_RADIUS_KM, findTowns, towns } from "@/data/towns"
 import type { Town } from "@/data/towns"
-import type { Region } from "@/data/spots"
+import type { Region, Spot } from "@/data/spots"
 import { useLocation } from "@/lib/location"
 import { cn } from "@/lib/utils"
 
@@ -36,6 +36,16 @@ const PREVIEW = 5
 /** Quiet chip: plain text until chosen, then a soft tinted pill. */
 const chip =
   "h-10 shrink-0 rounded-full border border-transparent bg-transparent px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[state=on]:border-primary/20 data-[state=on]:bg-primary/10 data-[state=on]:font-semibold data-[state=on]:text-primary dark:data-[state=on]:bg-primary/15"
+
+function matches(s: Spot, filter: string, term: string) {
+  return (
+    (filter === "All" || s.kind.includes(filter as "Shore" | "Boat") || s.water === filter) &&
+    (!term ||
+      s.name.toLowerCase().includes(term) ||
+      s.province.toLowerCase().includes(term) ||
+      s.fish.some((f) => f.toLowerCase().includes(term)))
+  )
+}
 
 export default function Home() {
   const navigate = useNavigate()
@@ -66,18 +76,18 @@ export default function Home() {
             ? all
             : all.filter((s) => s.region === area)
     return pool
-      .filter((s) => filter === "All" || s.kind.includes(filter as "Shore" | "Boat") || s.water === filter)
-      .filter(
-        (s) =>
-          !term ||
-          s.name.toLowerCase().includes(term) ||
-          s.province.toLowerCase().includes(term) ||
-          s.fish.some((f) => f.toLowerCase().includes(term)),
-      )
+      .filter((s) => matches(s, filter, term))
       .sort((a, b) =>
         area === "Town" ? (a as { fromTown?: number }).fromTown! - (b as { fromTown?: number }).fromTown! : area === "Near" ? a.km - b.km : b.score - a.score,
       ) as (typeof all[number] & { fromTown?: number })[]
   }, [all, filter, area, q, town])
+
+  // The map always shows every spot (still honouring the filter chips and search);
+  // the area picker only decides where it frames and what the list below shows.
+  const mapSpots = useMemo(() => {
+    const term = area === "Town" ? "" : q.trim().toLowerCase()
+    return all.filter((s) => matches(s, filter, term))
+  }, [all, filter, area, q])
 
   const list = showAll ? visible : visible.slice(0, PREVIEW)
   const heading = area === "Town" && town ? `Spots around ${town.name}` : area === "Near" ? "Closest to you" : area === "All" ? "Best bite in the Philippines" : `Best bite in ${area}`
@@ -230,7 +240,8 @@ export default function Home() {
       )}
 
       <SeaMap
-        spots={visible}
+        spots={mapSpots}
+        frame={visible}
         me={coords}
         near={area === "Near" || area === "Town"}
         focus={area === "Town" ? town : null}

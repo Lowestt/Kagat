@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner"
 import Advisor from "@/pages/Advisor"
 import Captain from "@/pages/Captain"
 import Credits from "@/pages/Credits"
+import Feed from "@/pages/Feed"
 import Home from "@/pages/Home"
 import LogCatch from "@/pages/LogCatch"
 import MyTrip from "@/pages/MyTrip"
@@ -44,6 +45,7 @@ export default function App() {
           <Route element={<Frame tabs />}>
             <Route index element={<Home />} />
             <Route path="advisor" element={<Advisor />} />
+            <Route path="feed" element={<Feed />} />
             <Route path="log" element={<LogCatch />} />
             <Route path="trips" element={<Trips />} />
           </Route>

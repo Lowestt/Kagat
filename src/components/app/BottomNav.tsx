@@ -1,10 +1,11 @@
 import { NavLink } from "react-router-dom"
-import { Fish, Map, Sailboat, Sparkles } from "lucide-react"
+import { Fish, Images, Map, Sailboat, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const items = [
   { to: "/", label: "Map", icon: Map, end: true },
   { to: "/advisor", label: "Advisor", icon: Sparkles },
+  { to: "/feed", label: "Catches", icon: Images },
   { to: "/log", label: "Log catch", icon: Fish },
   { to: "/trips", label: "Trips", icon: Sailboat },
 ]
@@ -15,7 +16,7 @@ export function BottomNav() {
       aria-label="Main"
       className="sticky bottom-0 z-20 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur supports-[backdrop-filter]:bg-card/85"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {items.map(({ to, label, icon: Icon, end }) => (
           <li key={to}>
             <NavLink
@@ -32,7 +33,7 @@ export function BottomNav() {
                 <>
                   <span
                     className={cn(
-                      "grid h-8 w-14 place-items-center rounded-full transition-colors",
+                      "grid h-8 w-12 place-items-center rounded-full transition-colors",
                       isActive && "bg-secondary",
                     )}
                   >

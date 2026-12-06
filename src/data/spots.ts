@@ -44,6 +44,12 @@ const rows: Row[] = [
   ["pansipit-town", "Pansipit River, Lemery–Taal bridge", "Batangas", "Luzon", 13.8850, 120.9172, "F", "S", "River, Taal Lake outflow, current", "Maliputo, Tilapia, Tawilis", 63, photos.lake],
   ["pansipit-upper", "Pansipit River, upper reach", "Batangas", "Luzon", 13.9160, 120.9229, "F", "SB", "River bends, fish corrals", "Tilapia, Tawilis, Maliputo", 52, photos.lake],
   ["anak-dagat", "Anak-Dagat shore, Lemery", "Batangas", "Luzon", 13.8823, 120.9083, "S", "S", "Sandy bay front, river plume", "Bisugo, Talakitok, Apahap", 58],
+  // Added on request. Pins placed on the shoreline from the OpenStreetMap map (village centroids:
+  // Nonong Casto 13.8967, 120.8910 · Salong, Calaca 13.9206, 120.8165 · Santa Rita Aplaya 13.7697, 121.0294).
+  // Fish are typical Balayan / Batangas Bay shore species (same as nearby rows), not from a source.
+  ["nonong-casto", "Nonong Casto shore, Lemery", "Batangas", "Luzon", 13.8941, 120.8928, "S", "S", "Sandy bay front, Balayan Bay", "Bisugo, Talakitok, Apahap", 61],
+  ["calaca-port", "Calaca port shore (Salong)", "Batangas", "Luzon", 13.9165, 120.8228, "S", "SB", "Shore beside the Salong jetty, deep water off the pier", "Talakitok, Bisugo, Mangagat", 66],
+  ["santa-rita-aplaya", "Santa Rita Aplaya shore, Batangas City", "Batangas", "Luzon", 13.7691, 121.0300, "S", "S", "Pebble-sand shore, Batangas Bay", "Talakitok, Bisugo, Apahap", 59],
   ["lemery-bay", "Balayan Bay off Lemery", "Batangas", "Luzon", 13.8700, 120.8900, "S", "B", "Open bay, 10–40 m", "Talakitok, Tulingan, Bisugo", 66],
   ["verde-island", "Verde Island Passage", "Batangas", "Luzon", 13.555, 121.070, "S", "B", "Strong-current channel", "Tanigue, Talakitok, Tulingan", 81],
   ["laguna-de-bay", "Laguna de Bay", "Laguna", "Luzon", 14.380, 121.250, "F", "SB", "Shallow lake, fish pens", "Kanduli, Dalag, Tilapia", 55],

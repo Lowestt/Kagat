@@ -127,6 +127,7 @@ type LatLng = { lat: number; lng: number }
 
 export function SeaMap({
   spots,
+  frame,
   me,
   near = false,
   locating = false,
@@ -135,6 +136,8 @@ export function SeaMap({
   focus,
 }: {
   spots: Spot[]
+  /** The spots to frame the map around; defaults to all of `spots`. */
+  frame?: Spot[]
   me: LatLng
   near?: boolean
   locating?: boolean
@@ -202,7 +205,7 @@ export function SeaMap({
             })}
           />
         )}
-        <FitToSpots spots={spots} near={near} me={me} focus={focus} />
+        <FitToSpots spots={frame ?? spots} near={near} me={me} focus={focus} />
         <ZoomWatcher onZoom={setZoom} />
         <LocateButton me={me} onLocate={onLocate} locating={locating} />
         <ZoomControls zoom={zoom} />
