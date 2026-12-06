@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import { DomEvent, divIcon, latLngBounds } from "leaflet"
 import "leaflet/dist/leaflet.css"
 import { Circle, MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from "react-leaflet"
-import { Expand, Flame, LocateFixed, Lock, Minus, Navigation, Plus } from "lucide-react"
+import { Earth, Flame, LocateFixed, Lock, Maximize2, Minimize2, Minus, Navigation, Plus } from "lucide-react"
 import { kmBetween } from "@/data/spots"
 import type { Spot } from "@/data/spots"
 import { biteClasses, biteLevel } from "@/lib/bite"
@@ -61,6 +61,17 @@ function FitToSpots({ spots, near, me, focus }: { spots: Spot[]; near: boolean; 
   return null
 }
 
+/** Leaflet needs a nudge when its container changes size. */
+function Resize({ when }: { when: unknown }) {
+  const map = useMap()
+  useEffect(() => {
+    map.invalidateSize()
+    const t = setTimeout(() => map.invalidateSize(), 200)
+    return () => clearTimeout(t)
+  }, [map, when])
+  return null
+}
+
 function ZoomWatcher({ onZoom }: { onZoom: (z: number) => void }) {
   const map = useMapEvents({ zoomend: () => onZoom(map.getZoom()) })
   useEffect(() => {
@@ -97,7 +108,7 @@ function LocateButton({ me, fix, onLocate, locating }: { me: LatLng; fix: number
 }
 
 /** Zoom in / zoom out, plus a button that zooms all the way out to the whole Philippines. */
-function ZoomControls({ zoom }: { zoom: number }) {
+function ZoomControls({ zoom, full, onFull }: { zoom: number; full: boolean; onFull: () => void }) {
   const map = useMap()
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -126,7 +137,17 @@ function ZoomControls({ zoom }: { zoom: number }) {
         onClick={() => map.flyToBounds(PH_BOUNDS, { duration: 0.8 })}
         className={`${btn} rounded-full bg-card shadow-md`}
       >
-        <Expand className="size-[1.125rem]" aria-hidden="true" />
+        <Earth className="size-[1.125rem]" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        aria-label={full ? "Exit full screen map" : "Full screen map"}
+        aria-pressed={full}
+        title={full ? "Exit full screen" : "Full screen"}
+        onClick={onFull}
+        className={`${btn} rounded-full bg-card shadow-md`}
+      >
+        {full ? <Minimize2 className="size-[1.125rem]" aria-hidden="true" /> : <Maximize2 className="size-[1.125rem]" aria-hidden="true" />}
       </button>
     </div>
   )
@@ -160,12 +181,37 @@ export function SeaMap({
 }) {
   const [zoom, setZoom] = useState(5)
   const compact = zoom < DETAIL_ZOOM
+  const [full, setFull] = useState(false)
+
+  // Full screen like a maps app: Esc or the phone's Back button closes it.
+  useEffect(() => {
+    if (!full) return
+    history.pushState({ ...history.state, kagatMap: true }, "")
+    const onPop = () => setFull(false)
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && history.back()
+    window.addEventListener("popstate", onPop)
+    window.addEventListener("keydown", onKey)
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      window.removeEventListener("popstate", onPop)
+      window.removeEventListener("keydown", onKey)
+      document.body.style.overflow = overflow
+    }
+  }, [full])
+  const toggleFull = () => (full ? history.back() : setFull(true))
   const markers = useMemo(
     () => [...spots].sort((a, b) => a.score - b.score), // hottest drawn on top
     [spots],
   )
   return (
-    <div className="kagat-map relative isolate z-0 h-[440px] overflow-hidden rounded-3xl border bg-[#cfe9f1] dark:bg-[#0c2c3a]">
+    <div
+      className={
+        full
+          ? "kagat-map fixed inset-0 isolate z-[2000] mx-auto h-dvh max-w-[440px] overflow-hidden bg-[#cfe9f1] dark:bg-[#0c2c3a]"
+          : "kagat-map relative isolate z-0 h-[72dvh] max-h-[760px] min-h-[440px] overflow-hidden border-y bg-[#cfe9f1] dark:bg-[#0c2c3a]"
+      }
+    >
       <MapContainer
         bounds={PH_BOUNDS}
         maxBounds={PH_BOUNDS.pad(0.6)}
@@ -228,7 +274,8 @@ export function SeaMap({
         <FitToSpots spots={frame ?? spots} near={near} me={me} focus={focus} />
         <ZoomWatcher onZoom={setZoom} />
         <LocateButton me={me} fix={fix} onLocate={onLocate} locating={locating} />
-        <ZoomControls zoom={zoom} />
+        <ZoomControls zoom={zoom} full={full} onFull={toggleFull} />
+        <Resize when={full} />
       </MapContainer>
 
       <button
